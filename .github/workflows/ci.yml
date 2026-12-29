@@ -28,10 +28,8 @@ jobs:
       - name: Install root dependencies
         run: npm ci
 
-      - name: Install app dependencies
-        run: |
-          cd apps/web && npm ci
-          cd ../api && npm ci
+      - name: Generate Prisma client before type checking
+        run: npm run db:generate
 
       - name: Run ESLint
         run: |
@@ -75,7 +73,7 @@ jobs:
           cache: 'npm'
 
       - name: Install API dependencies
-        run: cd apps/api && npm ci
+        run: npm ci
 
       - name: Generate Prisma client
         run: cd packages/database && npx prisma generate
@@ -84,9 +82,6 @@ jobs:
 
       - name: Build API
         run: cd apps/api && npm run build
-
-      - name: Install Web dependencies
-        run: cd apps/web && npm ci
 
       - name: Build Next.js app
         run: cd apps/web && npm run build

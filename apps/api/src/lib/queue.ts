@@ -13,14 +13,14 @@ export const commissionQueue = new Bull('commission', REDIS_URL);
 
 // Worker gửi email
 emailQueue.process(async (job) => {
-  const { to, subject, html } = job.data as { to: string; subject: string; html: string };
+  const { to, subject } = job.data as { to: string; subject: string; html: string };
   console.log(`📧 Sending email to ${to}: ${subject}`);
   // TODO: Tích hợp nodemailer
 });
 
 // Worker xử lý hoa hồng
 commissionQueue.process(async (job) => {
-  const { orderId, affiliateCode, total } = job.data as {
+  const { orderId } = job.data as {
     orderId: string;
     affiliateCode: string;
     total: number;

@@ -8,6 +8,10 @@ This repository is published as a public technical portfolio to demonstrate IVS 
 
 ---
 
+## Follow a checkout
+
+Start with the [Android checkout scenarios](apps/android-app/app/src/androidTest/java/vn/acfmart/mobile/features/store/presentation/CheckoutScreenUiTest.kt) to see what a shopper can do. Then compare the [payment gateway tests](acfmart-payment-service/__tests__/gateway-factory.test.ts) with the [payment service](acfmart-payment-service). These checks cover different parts of the purchase. A successful UI interaction alone cannot confirm settlement.
+
 ## Product Positioning
 
 ACFMart.vn is positioned as a **Verified Commerce Platform**, not a generic low-price marketplace.
